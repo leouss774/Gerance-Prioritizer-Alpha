@@ -1,0 +1,72 @@
+[
+  {
+    "id": "CVE-1999-0095",
+    "description": "The debug command in Sendmail is enabled, allowing attackers to execute commands as root.",
+    "cvss": null,
+    "severity": null,
+    "source": "NVD"
+  },
+  {
+    "id": "CVE-1999-0082",
+    "description": "CWD ~root command in ftpd allows root access.",
+    "cvss": null,
+    "severity": null,
+    "source": "NVD"
+  },
+  {
+    "id": "CVE-1999-1471",
+    "description": "Buffer overflow in passwd in BSD based operating systems 4.3 and earlier allows local users to gain root privileges by specifying a long shell or GECOS field.",
+    "cvss": null,
+    "severity": null,
+    "source": "NVD"
+  },
+  {
+    "id": "CVE-1999-1122",
+    "description": "Vulnerability in restore in SunOS 4.0.3 and earlier allows local users to gain privileges.",
+    "cvss": null,
+    "severity": null,
+    "source": "NVD"
+  },
+  {
+    "id": "CVE-1999-1467",
+    "description": "Vulnerability in rcp on SunOS 4.0.x allows remote attackers from trusted hosts to execute arbitrary commands as root, possibly related to the configuration of the nobody user.",
+    "cvss": null,
+    "severity": null,
+    "source": "NVD"
+  },
+  {
+    "id": "CVE-1999-1506",
+    "description": "Vulnerability in SMI Sendmail 4.0 and earlier, on SunOS up to 4.0.3, allows remote attackers to access user bin.",
+    "cvss": null,
+    "severity": null,
+    "source": "NVD"
+  },
+  {
+    "id": "CVE-1999-0084",
+    "description": "Certain NFS servers allow users to use mknod to gain privileges by creating a writable kmem device and setting the UID to 0.",
+    "cvss": 8.4,
+    "severity": null,
+    "source": "NVD"
+  },
+  {
+    "id": "CVE-2000-0388",
+    "description": "Buffer overflow in FreeBSD libmytinfo library allows local users to execute commands via a long TERMCAP environmental variable.",
+    "cvss": null,
+    "severity": null,
+    "source": "NVD"
+  },
+  {
+    "id": "CVE-1999-0209",
+    "description": "The SunView (SunTools) selection_svc facility allows remote users to read files.",
+    "cvss": null,
+    "severity": null,
+    "source": "NVD"
+  },
+  {
+    "id": "CVE-1999-1198",
+    "description": "BuildDisk program on NeXT systems before 2.0 does not prompt users for the root password, which allows local users to gain root privileges.",
+    "cvss": null,
+    "severity": null,
+    "source": "NVD"
+  }
+]

@@ -1,0 +1,127 @@
+{
+  "system": {
+    "name": "Gerance Informatique - Vulnerability Risk Prioritizer",
+    "version": "2.0",
+    "week": 2,
+    "description": "Intelligent cybersecurity risk calculation and prioritization system"
+  },
+  
+  "weights": {
+    "cvss": 0.35,
+    "epss": 0.25,
+    "criticality": 0.20,
+    "exposure": 0.15,
+    "age": 0.05,
+    "_comment": "Sum = 1.0 — guarantees score remains in [0, 100] after ×10"
+  },
+
+  "adaptive_rules": {
+    "critical_asset_internet": {
+      "multiplier": 1.5,
+      "condition": "criticality == 3 AND exposure == 3",
+      "description": "Maximum criticality + exposure — immediate business risk"
+    },
+    "cisa_kev_listed": {
+      "multiplier": 1.4,
+      "condition": "is_exploited_active == true",
+      "description": "Active exploitation confirmed in the wild — maximum urgency"
+    },
+    "age_over_90_days": {
+      "multiplier": 1.2,
+      "condition": "age_days > 90 AND not patched",
+      "description": "Critical delay: exploitation window widens over time"
+    },
+    "gdpr_asset": {
+      "multiplier": 1.2,
+      "condition": "has_personal_data == true",
+      "description": "Legal obligation of enhanced protection — risk of sanction"
+    },
+    "partial_mitigation": {
+      "multiplier": 0.7,
+      "condition": "has_compensating_control == true",
+      "description": "Compensating control in place — residual risk reduction"
+    },
+    "dmz_isolated_monitoring": {
+      "multiplier": 0.85,
+      "condition": "location == 'DMZ' AND monitoring_active == true",
+      "description": "Controlled environment — detection more likely, impact reduced"
+    }
+  },
+
+  "severity_thresholds": {
+    "CRITICAL": {
+      "score_range": [85, 100],
+      "sla_hours": 24,
+      "escalation": "RSSI + Direction",
+      "action": "Emergency patch or asset isolation"
+    },
+    "HIGH": {
+      "score_range": [65, 84],
+      "sla_hours": 72,
+      "escalation": "Security Team",
+      "action": "Prioritize correctif in next window"
+    },
+    "MEDIUM": {
+      "score_range": [40, 64],
+      "sla_hours": 336,
+      "escalation": "IT Manager",
+      "action": "Integrate into next patch cycle"
+    },
+    "LOW": {
+      "score_range": [20, 39],
+      "sla_hours": 720,
+      "escalation": "IT Operations",
+      "action": "Monitor and plan without urgency"
+    },
+    "INFORMATIONAL": {
+      "score_range": [0, 19],
+      "sla_hours": null,
+      "escalation": "Auto / Reporting",
+      "action": "Log, accept if justified"
+    }
+  },
+
+  "normalization": {
+    "cvss_max": 10.0,
+    "epss_max": 1.0,
+    "criticality_max": 3,
+    "exposure_max": 3,
+    "age_normalization_days": 365,
+    "score_max": 100
+  },
+
+  "data_sources": {
+    "NVD": {
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "timeout": 15,
+      "priority": 1
+    },
+    "CIRCL": {
+      "url": "https://cve.circl.lu/api/last",
+      "timeout": 15,
+      "priority": 2
+    },
+    "EPSS": {
+      "url": "https://api.first.org/data/v1/epss",
+      "timeout": 15,
+      "priority": 1
+    },
+    "CISA_KEV": {
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "timeout": 30,
+      "priority": 1
+    },
+    "RedHat_CSAF": {
+      "url": "https://security.access.redhat.com/data/csaf/v2/advisories/index.json",
+      "timeout": 30,
+      "priority": 2
+    }
+  },
+
+  "database": {
+    "type": "postgresql",
+    "fallback": "sqlite",
+    "connection_string": "postgresql://user:password@localhost/gerance_prioritizer",
+    "sqlite_path": "data/gerance_prioritizer.db"
+  }
+}
